@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎀 A Tiny Birthday Surprise 🎂</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@500;600;700&display=swap');
+*{box-sizing:border-box}
+body{
+ margin:0; min-height:100vh; overflow-x:hidden; color:#5d4660;
+ font-family:'Quicksand',sans-serif;
+ background:
+ radial-gradient(circle at 15% 15%,#fff 0 5%,transparent 6%),
+ radial-gradient(circle at 85% 20%,#fff7fb 0 8%,transparent 9%),
+ linear-gradient(135deg,#fff4f8,#f7f1ff 48%,#eef9ff);
+}
+.page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:35px 16px;position:relative}
+.card{
+ width:min(760px,94vw); background:rgba(255,255,255,.78); backdrop-filter:blur(14px);
+ border:2px solid rgba(255,255,255,.9); border-radius:34px; padding:38px 25px;
+ text-align:center; box-shadow:0 25px 70px rgba(123,91,130,.18); position:relative; z-index:2;
+}
+h1{font-family:'Baloo 2';font-size:clamp(42px,9vw,78px);line-height:.9;margin:10px 0;color:#d56b9d}
+.subtitle{font-size:18px;margin:12px auto 24px;max-width:560px}
+.cake{font-size:80px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.08));animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(2deg)}}
+button{
+ border:0;border-radius:999px;padding:14px 24px;font:700 16px 'Quicksand';cursor:pointer;
+ background:#d96c9e;color:#fff;box-shadow:0 8px 18px rgba(217,108,158,.25);transition:.2s
+}
+button:hover{transform:translateY(-2px) scale(1.02)}
+.button-zone{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;min-height:76px}
+.runaway{background:#8d78b8;position:relative;transition:left .25s ease,top .25s ease,transform .2s ease}
+.runaway:hover{transform:rotate(-4deg) scale(1.04)}
+.hidden{display:none}
+.message{margin:25px auto 0;padding:22px;border-radius:24px;background:#fff8fc;border:1px dashed #e7a8c7}
+.message h2{font-family:'Baloo 2';font-size:30px;margin:0 0 8px;color:#a65d86}
+.joke{margin:18px auto 0;font-weight:700}
+.doodles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.doodle{position:absolute;font-size:clamp(24px,5vw,46px);animation:float 7s ease-in-out infinite;opacity:.9}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-25px) rotate(7deg)}}
+.d1{left:5%;top:8%}.d2{right:6%;top:11%;animation-delay:1s}.d3{left:9%;bottom:12%;animation-delay:2s}
+.d4{right:8%;bottom:14%;animation-delay:3s}.d5{left:23%;top:18%;animation-delay:1.5s}.d6{right:25%;bottom:22%;animation-delay:2.5s}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+.pop{position:absolute;font-size:26px;animation:pop 1.7s forwards}
+@keyframes pop{0%{transform:translateY(0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}}
+.small{font-size:13px;opacity:.7;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="doodles">
+    <span class="doodle d1">🎈</span><span class="doodle d2">🌸</span>
+    <span class="doodle d3">🎁</span><span class="doodle d4">✨</span>
+    <span class="doodle d5">🧁</span><span class="doodle d6">💖</span>
+  </div>
+
+  <main class="card">
+    <div class="cake">🎂</div>
+    <div style="font-weight:700;letter-spacing:2px">ATTENTION, BIRTHDAY GIRL 🚨</div>
+    <h1>Happy Birthday<br>Ammuu! 🎀</h1>
+    <p class="subtitle">A tiny website was created because a normal “Happy Birthday” message was clearly not dramatic enough. 😌</p>
+
+    <div class="button-zone">
+      <button onclick="surprise()">🎁 Tap for your surprise</button>
+      <button id="runaway" class="runaway" onmouseenter="runAway()" ontouchstart="runAway()">😈 Don't Click Me</button>
+    </div>
+
+    <section id="message" class="message hidden">
+      <h2>Official Birthday Announcement 📢</h2>
+      <p>Thanks for being the bestest sister someone could have, you've always been my best friend and a mother. Thank youu for who you are! ❤️</p>
+      <p>Unakku naa thangachi ah porandhadhey oru gift dha 😎 Dingriii ahh seekirama pathi kudu, can't wait to hold her in my arms 🥹</p>
+      <p><b>Lovee youu ❤️<br>Kuttyy</b></p>
+      <p class="joke" id="joke">Okay okay… birthday emotions over. Now go eat cake! 🎂😂</p>
+      <button onclick="anotherJoke()">😂 One More Joke</button>
+    </section>
+
+    <p class="small">Made with too much love, questionable coding skills & lots of 🎀</p>
+  </main>
+</div>
+<div id="confetti" class="confetti"></div>
+
+<script>
+const jokes=[
+ "Breaking news: Birthday girl is officially 100% more powerful today. 👑",
+ "Doctor's report: You need immediate treatment... for excessive cake. 🎂",
+ "Your age has been upgraded successfully. Please restart your brain and try again. 😂",
+ "Scientists confirm: today you are legally allowed to blame everything on your birthday. 😌",
+ "Emergency alert: Someone this cute is causing a shortage of birthday wishes. 💖"
+];
+function runAway(){
+ const b=document.getElementById('runaway');
+ const zone=document.querySelector('.button-zone');
+ const maxX=Math.max(0, zone.clientWidth-b.offsetWidth-8);
+ const maxY=Math.max(0, zone.clientHeight-b.offsetHeight-8);
+ b.style.position='relative';
+ b.style.left=(Math.random()*maxX-maxX/2)+'px';
+ b.style.top=(Math.random()*maxY-maxY/2)+'px';
+ b.textContent=['😈 Catch Me!','😂 Nope!','🏃‍♀️ Too Slow!','🙈 Not Today!'][Math.floor(Math.random()*4)];
+}
+function surprise(){
+ document.getElementById('message').classList.remove('hidden');
+ document.getElementById('joke').textContent=jokes[Math.floor(Math.random()*jokes.length)];
+ confetti();
+ window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+function anotherJoke(){
+ let j=jokes[Math.floor(Math.random()*jokes.length)];
+ document.getElementById('joke').textContent=j;
+ confetti();
+}
+function confetti(){
+ const box=document.getElementById('confetti');
+ box.innerHTML='';
+ const icons=['💖','✨','🎀','🌸','🎉','⭐','🧁','💗'];
+ for(let i=0;i<34;i++){
+   const s=document.createElement('span'); s.className='pop';
+   s.textContent=icons[Math.floor(Math.random()*icons.length)];
+   s.style.left=(45+Math.random()*10)+'%'; s.style.top=(42+Math.random()*10)+'%';
+   s.style.setProperty('--x',((Math.random()-.5)*window.innerWidth)+'px');
+   s.style.setProperty('--y',((Math.random()-.55)*window.innerHeight)+'px');
+   box.appendChild(s);
+ }
+}
+</script>
+</body>
+</html>
